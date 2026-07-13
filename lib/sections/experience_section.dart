@@ -49,10 +49,42 @@ class _TimelineItem extends StatelessWidget {
             const SizedBox(width: 12),
             badge,
           ]);
-    return IntrinsicHeight(
-      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        SizedBox(
-          width: 38,
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Padding(
+          padding: EdgeInsets.only(
+            left: mobile ? 46 : 58, // space for timeline indicator
+            bottom: isLast ? 0 : 34,
+          ),
+          child: GlassCard(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              header,
+              const SizedBox(height: 6),
+              Text(job.company, style: AppText.inter(15, w: FontWeight.w600, color: AppColors.muted)),
+              const SizedBox(height: 14),
+              if (job.points.first.startsWith('Tech Stack:')) ...[
+                // If there's a tech stack line, format it slightly differently or keep it as is
+              ],
+              ...job.points.map((p) => Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      const Padding(
+                        padding: EdgeInsets.only(top: 2, right: 10),
+                        child: Icon(Icons.play_arrow_rounded, size: 16, color: AppColors.accent),
+                      ),
+                      Expanded(child: Text(p, style: AppText.inter(15, color: AppColors.muted, height: 1.5))),
+                    ]),
+                  )),
+            ]),
+          ),
+        ),
+        Positioned(
+          left: 11, // center of the 38px left area
+          top: 24,  // align with top of the card text content
+          bottom: 0,
+          width: 16,
           child: Column(children: [
             Container(
               width: 16, height: 16,
@@ -73,31 +105,7 @@ class _TimelineItem extends StatelessWidget {
               ),
           ]),
         ),
-        const SizedBox(width: 20),
-        Expanded(
-          child: Padding(
-            padding: EdgeInsets.only(bottom: isLast ? 0 : 34),
-            child: GlassCard(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                header,
-                const SizedBox(height: 6),
-                Text(job.company, style: AppText.inter(15, w: FontWeight.w600, color: AppColors.muted)),
-                const SizedBox(height: 14),
-                ...job.points.map((p) => Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        const Padding(
-                          padding: EdgeInsets.only(top: 2, right: 10),
-                          child: Icon(Icons.play_arrow_rounded, size: 16, color: AppColors.accent),
-                        ),
-                        Expanded(child: Text(p, style: AppText.inter(15, color: AppColors.muted, height: 1.5))),
-                      ]),
-                    )),
-              ]),
-            ),
-          ),
-        ),
-      ]),
+      ],
     );
   }
 }
