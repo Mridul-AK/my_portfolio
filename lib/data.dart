@@ -98,7 +98,7 @@ const jobs = <Job>[
     'Telious Technologies',
     'Feb 2025 — Nov 2026',
     [
-      'Apt Attendance App: Engineered an NFC-enabled supervisor app using Provider and cryptographic card verification, reducing manual attendance fraud by 95% with sub-200ms Java REST API telemetry.',
+      'Apt Attendance App: Engineered an NFC-enabled supervisor app using Provider and cryptographic card verification, reducing manual attendance fraud by 95% with real-time Java REST API attendance sync and reporting.',
       'Apt Ess App: Built an Employee Self-Service portal for leave requests, shift rosters, and payslips with an offline-first SQLite caching engine delivering 100% outage availability and auto-sync.',
       'Pavapuri App: Developed a devotee-centric temple community app with GetX and REST payment gateways for online donations and instant receipts, plus a modular Material UI library cutting UI turnaround time by 30%.',
       'Movie Production App: Designed a show-by-show ticket collection and regional box-office analytics interface using Provider and automated REST API sales aggregation.',
@@ -171,7 +171,7 @@ const projects = <Project>[
       githubUrl: 'https://github.com/Mridul-AK/booking_app'),
   Project(
       'Apt Attendance App',
-      'Enterprise NFC workforce attendance app with cryptographic card verification (95% fraud reduction) and sub-200ms Java REST API telemetry.',
+      'Enterprise NFC workforce attendance app with cryptographic card verification (95% fraud reduction) and real-time Java REST API attendance sync.',
       ['Flutter', 'Provider', 'Java', 'SQLite', 'NFC'],
       Icons.nfc_outlined,
       [Color(0xFF22C55E), Color(0xFF0EA5A3)]),
