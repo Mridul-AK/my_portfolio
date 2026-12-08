@@ -3,6 +3,7 @@ import '../data.dart';
 import '../theme.dart';
 import '../widgets/glass_card.dart';
 import '../widgets/section.dart';
+import '../widgets/tag_chip.dart';
 
 class ExperienceSection extends StatelessWidget {
   const ExperienceSection({super.key});
@@ -63,10 +64,15 @@ class _TimelineItem extends StatelessWidget {
               header,
               const SizedBox(height: 6),
               Text(job.company, style: AppText.inter(15, w: FontWeight.w600, color: AppColors.muted)),
-              const SizedBox(height: 14),
-              if (job.points.first.startsWith('Tech Stack:')) ...[
-                // If there's a tech stack line, format it slightly differently or keep it as is
+              if (job.techStack.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: job.techStack.map((t) => TagChip(t)).toList(),
+                ),
               ],
+              const SizedBox(height: 14),
               ...job.points.map((p) => Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

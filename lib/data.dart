@@ -6,21 +6,22 @@ class Profile {
   static const role = 'Flutter Developer';
   static const initials = 'MA';
   static const tagline =
-      'I build high-performance cross-platform Flutter applications. '
-      'Experienced in developing robust mobile architectures with Java backends, '
-      'SQLite caching, and REST APIs.';
+      'Mobile Application Developer with 3 years of experience crafting scalable '
+      'cross-platform Flutter apps with Clean Architecture, Riverpod, offline-first '
+      'SQLite caching, and RESTful APIs.';
   static const aboutLine1 =
-      'I\'m a Flutter developer with 2.5 years of experience crafting '
-      'cross-platform apps that feel native on every device. I care deeply '
-      'about clean architecture, responsive UI designs, and shipping '
-      'high-performance code.';
+      'I\'m a Mobile Application Developer with 3 years of experience specializing '
+      'in the Flutter SDK and Dart across Android, iOS, and Web. I care deeply '
+      'about Clean Architecture, modular test-driven code, and responsive Material 3 '
+      'user experiences.';
   static const aboutLine2 =
-      'From state management (BLoC, Provider, GetX) and REST API integrations '
-      'to backend communication (Java) and offline storage (SQLite), I own '
-      'mobile features end-to-end and build seamless digital experiences.';
+      'From advanced state management (Riverpod, BLoC, Provider, GetX) and '
+      'offline-first SQLite synchronization to enterprise Java backends, Cloud '
+      'Firebase, NFC verification, and payment gateways (CCAvenue), I own '
+      'mobile features end-to-end.';
   static const location = 'Kerala, India';
   static const email = 'mridulak068@gmail.com';
-  static const phone = '7511123713';
+  static const phone = '+91 7511123713';
   static const github = 'https://github.com/Mridul-AK';
   static const linkedin = 'https://linkedin.com/in/mridul-a-k-215783273';
 }
@@ -32,10 +33,10 @@ class Stat {
 }
 
 const stats = <Stat>[
-  Stat('2.5', 'Years experience'),
-  Stat('8', 'Apps developed'),
+  Stat('3', 'Years experience'),
+  Stat('6+', 'Production apps'),
   Stat('2', 'Companies'),
-  Stat('BTech', 'Computer Science'),
+  Stat('B.Tech', 'Computer Science'),
 ];
 
 class InfoItem {
@@ -49,7 +50,7 @@ const info = <InfoItem>[
   InfoItem('Location', Profile.location),
   InfoItem('Email', Profile.email),
   InfoItem('Phone', Profile.phone),
-  InfoItem('Experience', '2.5 Years'),
+  InfoItem('Experience', '3 Years'),
   InfoItem('Freelance', 'Available'),
 ];
 
@@ -62,39 +63,75 @@ class Skill {
 }
 
 const skills = <Skill>[
-  Skill(Icons.phone_iphone, 'Cross-platform UI',
-      'Pixel-perfect, responsive UI for mobile and web environments.',
-      ['Flutter', 'Dart', 'HTML/CSS']),
+  Skill(Icons.phone_iphone, 'Cross-Platform UI',
+      'Responsive Material 3 interfaces built for Android, iOS, and Flutter Web.',
+      ['Flutter SDK', 'Dart', 'Material 3', 'HTML5/CSS3']),
   Skill(Icons.account_tree_outlined, 'State & Architecture',
-      'Scalable, testable patterns for complex application state.',
-      ['BLoC', 'Provider', 'GetX']),
-  Skill(Icons.cloud_outlined, 'Backend & APIs',
-      'Connecting apps to robust backends, local databases, and integrations.',
-      ['Java Backend', 'REST APIs', 'Firebase', 'SQLite']),
-  Skill(Icons.rocket_launch_outlined, 'Tools & Development',
-      'Version control and modern mobile software development cycles.',
-      ['Git', 'Mobile App Development', 'Python']),
+      'Clean Architecture and Feature-First patterns for scalable, testable state.',
+      ['Riverpod', 'BLoC / Cubit', 'Provider', 'GetX']),
+  Skill(Icons.cloud_outlined, 'Backend & Offline Sync',
+      'Enterprise Java & Firebase backends paired with resilient SQLite caching.',
+      ['RESTful APIs', 'Java Backend', 'Firebase', 'SQLite']),
+  Skill(Icons.memory_outlined, 'Hardware & Testing',
+      'NFC verification, payment gateways, automated testing, and app releases.',
+      ['NFC', 'CCAvenue', 'Unit & Widget Tests', 'Git & Postman']),
 ];
 
 class Job {
   final String role;
   final String company;
   final String date;
+  final List<String> techStack;
   final List<String> points;
-  const Job(this.role, this.company, this.date, this.points);
+  const Job(
+    this.role,
+    this.company,
+    this.date,
+    this.points, {
+    this.techStack = const [],
+  });
 }
 
 const jobs = <Job>[
-  Job('Flutter Developer', 'Telious technology', 'May 2025 — Present', [
-    'Developed Apt Attendance App: NFC-enabled employee check-in and project allocation tracking system with Java backend integration.',
-    'Built Apt Ess App: Employee Self-Service app for leave management, payslip requests, shift views, and offline SQLite caching.',
-    'Created Pavapuri App: Temple community app facilitating online donations and charity tracking via REST APIs.',
-    'Designed Movie Production App: Ticket sales collection and real-time statistics reporting interface.',
-  ]),
-  Job('Flutter Developer', 'TeamTech Media Pvt Ltd', 'Jan 2024 — Feb 2025', [
-    'Developed Evaluator App: Data-driven car valuation tool analyzing market trends and conditions for instant pricing.',
-    'Created Bidding App: Real-time vehicle bidding platform with secure user authentication and live bid tracking.',
-  ]),
+  Job(
+    'Flutter Developer',
+    'Telious Technologies',
+    'Feb 2025 — Present',
+    [
+      'Apt Attendance App: Engineered an NFC-enabled supervisor app using Provider and cryptographic card verification, reducing manual attendance fraud by 95% with sub-200ms Java REST API telemetry.',
+      'Apt Ess App: Built an Employee Self-Service portal for leave requests, shift rosters, and payslips with an offline-first SQLite caching engine delivering 100% outage availability and auto-sync.',
+      'Pavapuri App: Developed a devotee-centric temple community app with GetX and REST payment gateways for online donations and instant receipts, plus a modular Material UI library cutting UI turnaround time by 30%.',
+      'Movie Production App: Designed a show-by-show ticket collection and regional box-office analytics interface using Provider and automated REST API sales aggregation.',
+    ],
+    techStack: [
+      'Flutter SDK',
+      'Dart',
+      'Java Backend',
+      'SQLite',
+      'REST APIs',
+      'Provider',
+      'GetX',
+      'Postman',
+    ],
+  ),
+  Job(
+    'Flutter Developer',
+    'TeamTech Media Pvt Ltd',
+    'Jan 2024 — Jan 2025',
+    [
+      'Evaluator App: Developed a multi-factor automotive valuation tool in Flutter & Dart using Provider to decouple business logic from UI layers, maintaining smooth 60fps rendering on budget Android devices.',
+      'Bidding App: Engineered a real-time vehicle auction platform with GetX supporting hundreds of live concurrent bidders, secure authentication, live bid updates, and payment endpoints with zero state sync discrepancies.',
+    ],
+    techStack: [
+      'Flutter SDK',
+      'Dart',
+      'Firebase',
+      'Provider',
+      'GetX',
+      'Git',
+      'Postman',
+    ],
+  ),
 ];
 
 class Project {
@@ -109,26 +146,26 @@ class Project {
 const projects = <Project>[
   Project(
       'Apt Attendance App',
-      'An NFC-enabled employee attendance and project tracking app with Java backend integration.',
-      ['Flutter', 'Java', 'NFC'],
-      Icons.pin_drop_outlined,
-      [Color(0xFF10D9A3), Color(0xFF06B6D4)]),
-  Project(
-      'Apt Ess App',
-      'An Employee Self-Service app for leave management, payslip requests, and SQLite offline caching.',
-      ['Flutter', 'SQLite', 'REST APIs'],
-      Icons.badge_outlined,
-      [Color(0xFF7C5CFF), Color(0xFF6366F1)]),
-  Project(
-      'Recipe App',
-      'A dynamic recipe app integrating Firebase Firestore for real-time sync and Provider for state management.',
-      ['Flutter', 'Firebase', 'Provider'],
-      Icons.restaurant_menu,
+      'Enterprise NFC workforce attendance app with cryptographic card verification (95% fraud reduction) and sub-200ms Java REST API telemetry.',
+      ['Flutter', 'Provider', 'Java', 'SQLite', 'NFC'],
+      Icons.nfc_outlined,
       [Color(0xFF22C55E), Color(0xFF0EA5A3)]),
   Project(
-      'Spot-On',
-      'A college spot admission allotment software helping manage vacant seat allocations.',
-      ['Flutter', 'Firebase', 'Academic'],
-      Icons.school_outlined,
+      'Apt Ess App',
+      'Employee Self-Service portal for leave, shift rosters, and digital payslips backed by an offline-first SQLite engine with 100% availability.',
+      ['Flutter', 'Provider', 'SQLite', 'Offline-First', 'REST APIs'],
+      Icons.badge_outlined,
       [Color(0xFFF59E0B), Color(0xFFEF4444)]),
+  Project(
+      'Food Delivery & Order Tracking',
+      'Production-ready food delivery app with catalog browsing, dynamic cart via Riverpod Notifier, and live animated order tracking deployed to Firebase Hosting.',
+      ['Flutter 3', 'Riverpod 3', 'Firestore', 'Firebase Auth'],
+      Icons.delivery_dining_outlined,
+      [Color(0xFF10D9A3), Color(0xFF06B6D4)]),
+  Project(
+      'BookEase — On-Demand Booking',
+      'Appointment scheduling platform with a 14-day calendar strip, collision-free slot picker, specialist carousel, and 100% automated test coverage.',
+      ['Flutter 3', 'Riverpod 3', 'Material 3', 'Automated Tests'],
+      Icons.calendar_month_outlined,
+      [Color(0xFF7C5CFF), Color(0xFF6366F1)]),
 ];

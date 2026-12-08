@@ -90,7 +90,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
             child: Column(
               children: [
                 const SizedBox(height: 78),
-                const HeroSection(),
+                HeroSection(onViewWork: () => _scrollTo('projects')),
                 const StatsSection(),
                 KeyedSubtree(key: _keys['about'], child: const AboutSection()),
                 KeyedSubtree(key: _keys['skills'], child: const SkillsSection()),

@@ -8,7 +8,8 @@ import '../widgets/hoverable.dart';
 import '../widgets/section.dart';
 
 class HeroSection extends StatelessWidget {
-  const HeroSection({super.key});
+  final VoidCallback? onViewWork;
+  const HeroSection({super.key, this.onViewWork});
   @override
   Widget build(BuildContext context) {
     final mobile = isMobile(context);
@@ -60,7 +61,7 @@ class HeroSection extends StatelessWidget {
         ),
         const SizedBox(height: 30),
         Wrap(spacing: 14, runSpacing: 14, alignment: mobile ? WrapAlignment.center : WrapAlignment.start, children: [
-          GradientButton('View my work', icon: Icons.arrow_forward, onTap: () {}),
+          GradientButton('View my work', icon: Icons.arrow_forward, onTap: onViewWork ?? () {}),
           GhostButton('Download CV', icon: Icons.download, onTap: () {}),
         ]),
         const SizedBox(height: 30),
@@ -116,8 +117,8 @@ class _AvatarCard extends StatelessWidget {
           child: Text(Profile.initials, style: AppText.sora(compact ? 80 : 96, color: const Color(0xE606122A))),
         ),
         if (!compact) ...const [
-          Positioned(top: 8, left: 4, child: _FloatChip(Icons.star, 'Top dev', '4.9 rating')),
-          Positioned(bottom: 18, right: 0, child: _FloatChip(Icons.bolt, '5+', 'Apps shipped')),
+          Positioned(top: 8, left: 4, child: _FloatChip(Icons.star, '3 Years', 'Experience')),
+          Positioned(bottom: 18, right: 0, child: _FloatChip(Icons.bolt, '6+', 'Apps shipped')),
           Positioned(bottom: 120, left: 0, child: _FloatChip(Icons.flutter_dash, 'Expert', 'Flutter')),
         ],
       ]),

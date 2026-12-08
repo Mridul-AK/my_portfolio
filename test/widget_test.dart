@@ -15,6 +15,13 @@ void main() {
 
     expect(find.text("Hi, I'm Mridul."), findsOneWidget);
     expect(find.text('Featured projects'), findsOneWidget);
+    expect(find.text('Telious Technologies'), findsOneWidget);
+    expect(find.text('Jan 2024 — Jan 2025'), findsOneWidget);
+    expect(find.text('Food Delivery & Order Tracking'), findsOneWidget);
+    expect(find.text('BookEase — On-Demand Booking'), findsOneWidget);
+    expect(find.text('3 Years'), findsNWidgets(2));
+    expect(find.text('6+'), findsNWidgets(2));
+    expect(find.text('CCAvenue'), findsOneWidget);
   });
 
   testWidgets('renders without overflow on mobile', (tester) async {
@@ -27,5 +34,6 @@ void main() {
     await tester.pump();
 
     expect(find.text("Hi, I'm Mridul."), findsOneWidget);
+    expect(find.text('Food Delivery & Order Tracking'), findsOneWidget);
   });
 }
