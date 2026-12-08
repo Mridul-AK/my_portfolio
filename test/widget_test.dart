@@ -25,6 +25,7 @@ void main() {
     expect(find.text('CCAvenue'), findsOneWidget);
     expect(find.text('Live Web Demo'), findsOneWidget);
     expect(find.text('Enterprise Project · Telious Technologies'), findsNWidgets(2));
+    expect(find.text('MVVM'), findsNWidgets(2));
   });
 
   testWidgets('renders without overflow on mobile', (tester) async {
