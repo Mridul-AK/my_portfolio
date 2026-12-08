@@ -22,6 +22,8 @@ void main() {
     expect(find.text('3 Years'), findsNWidgets(2));
     expect(find.text('6+'), findsNWidgets(2));
     expect(find.text('CCAvenue'), findsOneWidget);
+    expect(find.text('Live Web Demo'), findsOneWidget);
+    expect(find.text('Enterprise Project · Telious Technologies'), findsNWidgets(2));
   });
 
   testWidgets('renders without overflow on mobile', (tester) async {

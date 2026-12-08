@@ -140,10 +140,35 @@ class Project {
   final List<String> chips;
   final IconData icon;
   final List<Color> banner;
-  const Project(this.name, this.desc, this.chips, this.icon, this.banner);
+  final String? liveUrl;
+  final String? githubUrl;
+  const Project(
+    this.name,
+    this.desc,
+    this.chips,
+    this.icon,
+    this.banner, {
+    this.liveUrl,
+    this.githubUrl,
+  });
 }
 
 const projects = <Project>[
+  Project(
+      'Food Delivery & Order Tracking',
+      'Production-ready food delivery app with catalog browsing, dynamic cart via Riverpod Notifier, and live animated order tracking deployed to Firebase Hosting.',
+      ['Flutter 3', 'Riverpod 3', 'Firestore', 'Firebase Auth'],
+      Icons.delivery_dining_outlined,
+      [Color(0xFF10D9A3), Color(0xFF06B6D4)],
+      liveUrl: 'https://food-order-app-e8944.web.app',
+      githubUrl: 'https://github.com/Mridul-AK/food_order_app'),
+  Project(
+      'BookEase — On-Demand Booking',
+      'Appointment scheduling platform with a 14-day calendar strip, collision-free slot picker, specialist carousel, and 100% automated test coverage.',
+      ['Flutter 3', 'Riverpod 3', 'Material 3', 'Automated Tests'],
+      Icons.calendar_month_outlined,
+      [Color(0xFF7C5CFF), Color(0xFF6366F1)],
+      githubUrl: 'https://github.com/Mridul-AK/booking_app'),
   Project(
       'Apt Attendance App',
       'Enterprise NFC workforce attendance app with cryptographic card verification (95% fraud reduction) and sub-200ms Java REST API telemetry.',
@@ -156,16 +181,4 @@ const projects = <Project>[
       ['Flutter', 'Provider', 'SQLite', 'Offline-First', 'REST APIs'],
       Icons.badge_outlined,
       [Color(0xFFF59E0B), Color(0xFFEF4444)]),
-  Project(
-      'Food Delivery & Order Tracking',
-      'Production-ready food delivery app with catalog browsing, dynamic cart via Riverpod Notifier, and live animated order tracking deployed to Firebase Hosting.',
-      ['Flutter 3', 'Riverpod 3', 'Firestore', 'Firebase Auth'],
-      Icons.delivery_dining_outlined,
-      [Color(0xFF10D9A3), Color(0xFF06B6D4)]),
-  Project(
-      'BookEase — On-Demand Booking',
-      'Appointment scheduling platform with a 14-day calendar strip, collision-free slot picker, specialist carousel, and 100% automated test coverage.',
-      ['Flutter 3', 'Riverpod 3', 'Material 3', 'Automated Tests'],
-      Icons.calendar_month_outlined,
-      [Color(0xFF7C5CFF), Color(0xFF6366F1)]),
 ];

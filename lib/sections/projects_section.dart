@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data.dart';
 import '../theme.dart';
+import '../utils.dart';
 import '../widgets/hoverable.dart';
 import '../widgets/section.dart';
 import '../widgets/tag_chip.dart';
@@ -59,18 +60,60 @@ class _ProjectCard extends StatelessWidget {
               const SizedBox(height: 16),
               Wrap(spacing: 8, runSpacing: 8, children: p.chips.map((e) => TagChip(e)).toList()),
               const SizedBox(height: 18),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              if (p.liveUrl != null || p.githubUrl != null)
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: 16,
+                    runSpacing: 10,
+                    children: [
+                      if (p.liveUrl != null)
+                        _ProjectLink('Live Web Demo', Icons.open_in_new, p.liveUrl!),
+                      if (p.githubUrl != null)
+                        _ProjectLink('GitHub', Icons.code, p.githubUrl!),
+                    ],
+                  ),
+                )
+              else
                 Row(children: [
-                  Text('Case study', style: AppText.inter(14, w: FontWeight.w600, color: AppColors.accent)),
-                  const Icon(Icons.arrow_forward, size: 15, color: AppColors.accent),
+                  const Icon(Icons.business_center_outlined, size: 15, color: AppColors.muted),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      'Enterprise Project · Telious Technologies',
+                      style: AppText.inter(13, w: FontWeight.w500, color: AppColors.muted),
+                    ),
+                  ),
                 ]),
-                Row(children: [
-                  const Icon(Icons.star_border, size: 16, color: AppColors.accent),
-                  const SizedBox(width: 4),
-                  Text('GitHub', style: AppText.inter(14, w: FontWeight.w600, color: AppColors.accent)),
-                ]),
-              ]),
             ]),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _ProjectLink extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final String url;
+  const _ProjectLink(this.label, this.icon, this.url);
+  @override
+  Widget build(BuildContext context) {
+    return Hoverable(
+      builder: (h) => GestureDetector(
+        onTap: () => openUrl(url),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, size: 15, color: h ? AppColors.text : AppColors.accent),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: AppText.inter(
+              14,
+              w: FontWeight.w600,
+              color: h ? AppColors.text : AppColors.accent,
+            ),
           ),
         ]),
       ),
