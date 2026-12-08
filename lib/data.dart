@@ -96,7 +96,7 @@ const jobs = <Job>[
   Job(
     'Flutter Developer',
     'Telious Technologies',
-    'Feb 2025 — Present',
+    'Feb 2025 — Nov 2026',
     [
       'Apt Attendance App: Engineered an NFC-enabled supervisor app using Provider and cryptographic card verification, reducing manual attendance fraud by 95% with sub-200ms Java REST API telemetry.',
       'Apt Ess App: Built an Employee Self-Service portal for leave requests, shift rosters, and payslips with an offline-first SQLite caching engine delivering 100% outage availability and auto-sync.',
